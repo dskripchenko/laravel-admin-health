@@ -1,6 +1,4 @@
 {
-    ":count проверка не прошла|:count проверки не прошли|:count проверок не прошло": ":count check failed|:count checks failed",
-    ":count проверка с замечанием|:count проверки с замечаниями|:count проверок с замечаниями": ":count check with warnings|:count checks with warnings",
     ":ok из :total в норме": ":ok of :total healthy",
     ":ok из :total в норме, :never ни разу не запускалась": ":ok of :total healthy, :never never run",
     "Cache-хранилища": "Cache stores",
@@ -34,5 +32,7 @@
     "Свободного места достаточно": "Disk space OK",
     "Запустить проверки": "Run checks now",
     "Проверки выполнены: :ok в норме, :warning с замечаниями, :failing не прошли": "Checks done: :ok healthy, :warning with warnings, :failing failing",
+    "Проверок не прошло: :count": "Checks failed: :count",
+    "Проверок с замечаниями: :count": "Checks with warnings: :count",
     "результат проверки": "check result"
 }

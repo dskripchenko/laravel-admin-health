@@ -8,6 +8,17 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 Entries for releases published before this file existed were reconstructed from
 the tagged commit history.
 
+## [Unreleased]
+
+### Fixed
+
+- **The label of the top-bar indicator was English in a Russian panel.** It was
+  built with `trans_choice`, which falls back to English when the source string
+  is Russian and the panel's locale has no line of its own. The label is now
+  "Проверок не прошло: N" and "Проверок с замечаниями: N" (English: "Checks
+  failed: N", "Checks with warnings: N"). The English wording changes slightly:
+  it was "N checks failed".
+
 ## [1.5.1] — 2026-10-03
 
 ### Added

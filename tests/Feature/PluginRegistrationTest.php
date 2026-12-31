@@ -57,11 +57,7 @@ final class PluginRegistrationTest extends TestCase
     {
         app()->setLocale('en');
         $this->assertSame('Healthy', __('В норме'));
-        $this->assertSame('3 checks failed', trans_choice(
-            ':count проверка не прошла|:count проверки не прошли|:count проверок не прошло',
-            3,
-            ['count' => 3],
-        ));
+        $this->assertSame('Checks failed: 3', __('Проверок не прошло: :count', ['count' => 3]));
     }
 
     public function test_the_section_widget_and_columns_read_in_the_panel_language(): void
