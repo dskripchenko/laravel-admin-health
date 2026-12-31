@@ -70,4 +70,15 @@ return [
     */
 
     'topbar_indicator' => true,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Shortcut in the menu of the mascot
+    |--------------------------------------------------------------------------
+    | With dskripchenko/laravel-admin-mascot installed, the pack adds "Health
+    | checks" to the menu that opens when a person clicks the mascot. false keeps
+    | it out. Without the mascot this does nothing.
+    */
+
+    'mascot_menu' => true,
 ];

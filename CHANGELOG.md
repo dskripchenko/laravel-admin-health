@@ -8,6 +8,16 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 Entries for releases published before this file existed were reconstructed from
 the tagged commit history.
 
+## [Unreleased]
+
+### Added
+
+- **A shortcut in the menu of the mascot.** With
+  `dskripchenko/laravel-admin-mascot` installed, the pack adds "Health checks"
+  to its menu, for the people who hold `admin.system.health.view`.
+  `admin-health.mascot_menu` => false keeps it out. The mascot is a `suggest`
+  in `composer.json`, not a requirement: without it nothing happens.
+
 ## [1.5.1] — 2026-10-03
 
 ### Added
