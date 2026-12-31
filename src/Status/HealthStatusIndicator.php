@@ -59,8 +59,10 @@ final class HealthStatusIndicator implements StatusIndicator
     private function label(string $overall, array $counts): string
     {
         return match ($overall) {
-            'failing' => trans_choice(':count проверка не прошла|:count проверки не прошли|:count проверок не прошло', $counts['failing'], ['count' => $counts['failing']]),
-            'warning' => trans_choice(':count проверка с замечанием|:count проверки с замечаниями|:count проверок с замечаниями', $counts['warning'], ['count' => $counts['warning']]),
+            // Not plural forms: with a Russian source string trans_choice falls
+            // back to English for a Russian panel.
+            'failing' => __('Проверок не прошло: :count', ['count' => $counts['failing']]),
+            'warning' => __('Проверок с замечаниями: :count', ['count' => $counts['warning']]),
             'ok' => __('Проверки в норме'),
             default => __('Проверки не запускались'),
         };

@@ -148,6 +148,42 @@ final class HealthSummaryTest extends TestCase
         $this->assertSame('ok', $this->app->make(HealthStatusIndicator::class)->state()['status']);
     }
 
+    public function test_the_label_of_a_failing_state_reads_in_the_panel_language(): void
+    {
+        $this->registerChecks([
+            'a' => new ClosureCheck('a', 'A', fn () => true),
+            'b' => new ClosureCheck('b', 'B', fn () => true),
+            'c' => new ClosureCheck('c', 'C', fn () => true),
+        ]);
+        $this->record('a', 'failing', '2026-08-01 10:00:00');
+        $this->record('b', 'failing', '2026-08-01 10:00:00');
+        $this->record('c', 'ok', '2026-08-01 10:00:00');
+        $indicator = $this->app->make(HealthStatusIndicator::class);
+
+        // A plural form with a Russian source string falls back to English in
+        // a Russian panel, so the label is a plain string with the number in it.
+        app()->setLocale('ru');
+        $this->assertSame('Проверок не прошло: 2', $indicator->state()['label']);
+        app()->setLocale('en');
+        $this->assertSame('Checks failed: 2', $indicator->state()['label']);
+    }
+
+    public function test_the_label_of_a_state_with_warnings_reads_in_the_panel_language(): void
+    {
+        $this->registerChecks([
+            'a' => new ClosureCheck('a', 'A', fn () => true),
+            'b' => new ClosureCheck('b', 'B', fn () => true),
+        ]);
+        $this->record('a', 'warning', '2026-08-01 10:00:00');
+        $this->record('b', 'ok', '2026-08-01 10:00:00');
+        $indicator = $this->app->make(HealthStatusIndicator::class);
+
+        app()->setLocale('ru');
+        $this->assertSame('Проверок с замечаниями: 1', $indicator->state()['label']);
+        app()->setLocale('en');
+        $this->assertSame('Checks with warnings: 1', $indicator->state()['label']);
+    }
+
     public function test_the_plugin_registers_both_surfaces(): void
     {
         $admin = $this->app->make(\Dskripchenko\LaravelAdmin\Admin::class);
