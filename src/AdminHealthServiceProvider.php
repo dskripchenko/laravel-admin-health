@@ -7,6 +7,7 @@ namespace Dskripchenko\LaravelAdminHealth;
 use Dskripchenko\LaravelAdmin\Plugin\Concerns\RegistersAdminPlugin;
 use Dskripchenko\LaravelAdminHealth\Console\CleanupHealthResultsCommand;
 use Dskripchenko\LaravelAdminHealth\Console\RunHealthChecksCommand;
+use Dskripchenko\LaravelAdminHealth\Support\MascotShortcut;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -55,6 +56,8 @@ final class AdminHealthServiceProvider extends ServiceProvider
         }
 
         $this->registerHealthChecks();
+
+        MascotShortcut::register();
     }
 
     /**
