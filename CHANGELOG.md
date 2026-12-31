@@ -10,6 +10,14 @@ the tagged commit history.
 
 ## [Unreleased]
 
+### Added
+
+- **A shortcut in the menu of the mascot.** With
+  `dskripchenko/laravel-admin-mascot` installed, the pack adds "Health checks"
+  to its menu, for the people who hold `admin.system.health.view`.
+  `admin-health.mascot_menu` => false keeps it out. The mascot is a `suggest`
+  in `composer.json`, not a requirement: without it nothing happens.
+
 ### Fixed
 
 - **The label of the top-bar indicator was English in a Russian panel.** It was

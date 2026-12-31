@@ -57,9 +57,21 @@ Removing a class from that array is how a check is turned off.
 - **A dashboard card** with the counts per state.
 - **A "Health-checks" section** with the history of the runs.
 - **Two permissions**: `admin.system.health.view` and `admin.system.health.run`.
+- **A shortcut in the menu of the mascot**, when [the mascot](https://github.com/dskripchenko/laravel-admin-mascot) is installed (see below).
 - **`HealthSummary`**, if you want the same picture in your own code.
 
 The indicator and the card need `dskripchenko/laravel-admin` ^1.30.
+
+## A shortcut in the menu of the mascot
+
+With `dskripchenko/laravel-admin-mascot` installed, the pack adds "Health
+checks" to the menu that opens when a person clicks the mascot. Only people who
+hold `admin.system.health.view` see the item. The mascot is a suggestion in
+`composer.json`, not a requirement: without it nothing changes. Set
+`'mascot_menu' => false` in `config/admin-health.php` to keep the item out.
+
+The item leads to `/{admin.path}/r/system-health-results`, so it follows the
+path you gave the panel.
 
 ## The built-in checks
 
